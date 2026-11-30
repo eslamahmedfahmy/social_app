@@ -3,8 +3,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/material.dart';
-import 'package:social_app/layout/Home/cubit/Home_cubit.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:social_app/layout/Home/cubit/home_cubit.dart';
 import 'package:social_app/modules/login/login_screen.dart';
 import 'package:social_app/shared/components/components.dart';
 import 'package:social_app/shared/components/constants.dart';
@@ -33,7 +33,7 @@ class _NavigateDrawerState extends State<NavigateDrawer> {
             children: [
               Container(
                 width: double.infinity,
-                color: defaultColor.withOpacity(.5),
+                color: defaultColor.withValues(alpha: .5),
                 padding:  EdgeInsets.only(
                   left: 10.0,
                   top: 20+ MediaQuery.of(context).padding.top,
@@ -154,6 +154,7 @@ class _NavigateDrawerState extends State<NavigateDrawer> {
                   .doc(myId)
                   .update(myModel.toMaP()).then((value){
                 CacheHelper.removeData(key: "uId").then((value){
+                  if (!context.mounted) return;
                   navigateAndFinish(context, LoginScreen());
                 });
               });

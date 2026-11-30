@@ -1,6 +1,7 @@
+import 'package:flutter/widgets.dart' show BuildContext;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_app/models/userModel.dart';
+import 'package:social_app/models/user_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:social_app/modules/register/register_cubit/register_states.dart';
 import 'package:social_app/shared/components/constants.dart';
@@ -8,7 +9,7 @@ import 'package:social_app/shared/components/constants.dart';
 class RegisterCubit extends Cubit<RegisterStates> {
   RegisterCubit() : super(InitializeRegisterState());
 
-  static RegisterCubit get(context) => BlocProvider.of(context);
+  static RegisterCubit get(BuildContext context) => BlocProvider.of(context);
 
   bool isPassword = true;
   void changeVisibility() {

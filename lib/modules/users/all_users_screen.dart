@@ -2,13 +2,13 @@
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_app/layout/Home/cubit/Home_cubit.dart';
-import 'package:social_app/layout/Home/cubit/Home_states.dart';
+import 'package:social_app/layout/Home/cubit/home_cubit.dart';
+import 'package:social_app/layout/Home/cubit/home_states.dart';
 import 'package:social_app/layout/users/cubit/users_cubit.dart';
 import 'package:social_app/layout/users/cubit/users_states.dart';
-import 'package:social_app/models/userModel.dart';
+import 'package:social_app/models/user_model.dart';
 import 'package:social_app/modules/users/user_profile.dart';
 import 'package:social_app/shared/components/components.dart';
 import 'package:social_app/shared/components/constants.dart';
@@ -92,7 +92,7 @@ class AllUsersScreen extends StatelessWidget {
     );
   }
 
-  Widget streamBuildUserItem(context, UserModel user, index) => InkWell(
+  Widget streamBuildUserItem(BuildContext context, UserModel user, int index) => InkWell(
     onTap: () {
       navigateTo(context, UserProfileScreen(user));
     },
@@ -212,7 +212,7 @@ class AllUsersScreen extends StatelessWidget {
     ),
   );
 
-  Widget itemUser(context,bool accepted,bool requestHim,bool requestMe,UserModel user)=>Column(
+  Widget itemUser(BuildContext context,bool accepted,bool requestHim,bool requestMe,UserModel user)=>Column(
     crossAxisAlignment: CrossAxisAlignment.end,
     children: [
       if(!accepted)
@@ -227,9 +227,9 @@ class AllUsersScreen extends StatelessWidget {
                       .sendRequest(user.uId,user.deviceToken);
                 },
                 style: ButtonStyle(
-                  padding: MaterialStatePropertyAll(
+                  padding: WidgetStatePropertyAll(
                       EdgeInsets.zero),
-                  minimumSize: MaterialStatePropertyAll(
+                  minimumSize: WidgetStatePropertyAll(
                       Size(90, 25)),
                 ),
                 clipBehavior: Clip.antiAliasWithSaveLayer,
@@ -255,9 +255,9 @@ class AllUsersScreen extends StatelessWidget {
                           UsersCubit.get(context).acceptFriend(user.uId,user.deviceToken);
                         },
                         style: ButtonStyle(
-                          padding: MaterialStatePropertyAll(
+                          padding: WidgetStatePropertyAll(
                               EdgeInsets.zero),
-                          minimumSize: MaterialStatePropertyAll(
+                          minimumSize: WidgetStatePropertyAll(
                               Size(65, 25)),
                         ),
                         clipBehavior: Clip.antiAliasWithSaveLayer,
@@ -269,9 +269,9 @@ class AllUsersScreen extends StatelessWidget {
                           UsersCubit.get(context).deleteRequest(user.uId);
                         },
                         style: ButtonStyle(
-                          padding: MaterialStatePropertyAll(
+                          padding: WidgetStatePropertyAll(
                               EdgeInsets.zero),
-                          minimumSize: MaterialStatePropertyAll(
+                          minimumSize: WidgetStatePropertyAll(
                               Size(65, 20)),
                         ),
                         child: Text('Delete'),
@@ -292,10 +292,10 @@ class AllUsersScreen extends StatelessWidget {
           },
           style: ButtonStyle(
             padding:
-            MaterialStatePropertyAll(
+            WidgetStatePropertyAll(
                 EdgeInsets.zero),
             minimumSize:
-            MaterialStatePropertyAll(
+            WidgetStatePropertyAll(
                 Size(65, 20)),
           ),
           child: Text('Remove'),

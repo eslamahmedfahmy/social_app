@@ -1,14 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
-import 'package:social_app/layout/Home/cubit/Home_cubit.dart';
-import 'package:social_app/layout/Home/cubit/Home_states.dart';
+import 'package:social_app/layout/Home/cubit/home_cubit.dart';
+import 'package:social_app/layout/Home/cubit/home_states.dart';
 import 'package:social_app/layout/Home/home_layout.dart';
 import 'package:social_app/layout/users/cubit/users_cubit.dart';
-import 'package:social_app/layout/users/user_layout.dart';
 import 'package:social_app/models/notification_model.dart';
 import 'package:social_app/modules/users/user_profile.dart';
 import 'package:social_app/shared/components/components.dart';
@@ -69,7 +68,7 @@ Future<void> firebaseMessaging(RemoteMessage message) async {
 }
 
 class NotificationScreen extends StatelessWidget {
-  const NotificationScreen({Key? key}) : super(key: key);
+  const NotificationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -88,14 +87,14 @@ class NotificationScreen extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 12.0),
                 child: OutlinedButton(
                   style:const ButtonStyle(
-                    shape: MaterialStatePropertyAll(
+                    shape: WidgetStatePropertyAll(
                       RoundedRectangleBorder(
                         borderRadius: BorderRadius.all(Radius.circular(30.0)),
                       ),
                     ),
-                    fixedSize: MaterialStatePropertyAll(Size.zero),
-                    padding: MaterialStatePropertyAll(EdgeInsets.zero),
-                    side: MaterialStatePropertyAll(BorderSide(width: 1,color: defaultColor)),
+                    fixedSize: WidgetStatePropertyAll(Size.zero),
+                    padding: WidgetStatePropertyAll(EdgeInsets.zero),
+                    side: WidgetStatePropertyAll(BorderSide(width: 1,color: defaultColor)),
                   ) ,
 
                   onPressed: (){
@@ -149,7 +148,7 @@ class NotificationScreen extends StatelessWidget {
     );
   }
 
-  Widget buildNotifyItem(context, NotificationModel model) => InkWell(
+  Widget buildNotifyItem(BuildContext context, NotificationModel model) => InkWell(
     onTap: (){
       if(model.title.substring(0,4)=='Send'){
         HomeCubit.get(context).changeBottomScreen(3);

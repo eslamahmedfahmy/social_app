@@ -2,10 +2,10 @@
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_app/layout/Home/cubit/Home_cubit.dart';
-import 'package:social_app/layout/Home/cubit/Home_states.dart';
+import 'package:social_app/layout/Home/cubit/home_cubit.dart';
+import 'package:social_app/layout/Home/cubit/home_states.dart';
 import 'package:social_app/layout/Home/drower.dart';
 import 'package:social_app/modules/new_post/cubit/posts_cubit.dart';
 import 'package:social_app/modules/new_post/cubit/posts_states.dart';
@@ -21,6 +21,7 @@ class HomeLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     FirebaseMessaging.onMessageOpenedApp.listen((event) {
+      if (!context.mounted) return;
       navigateAndReplace(context,  NotificationScreen());
 
     });
@@ -110,7 +111,7 @@ class HomeLayout extends StatelessWidget {
                 activeColor: defaultColor,
                 padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                 duration: Duration(milliseconds: 400),
-                tabBackgroundColor: secondaryColor.withOpacity(.1),
+                tabBackgroundColor: secondaryColor.withValues(alpha: .1),
                 selectedIndex: cubit.currentIndex >= 2
                     ? cubit.currentIndex + 1
                     : cubit.currentIndex,
@@ -134,13 +135,13 @@ class HomeLayout extends StatelessWidget {
     );
   }
 
-  Widget verified(context){
+  Widget verified(BuildContext context){
     HomeCubit.get(context).verified();
     return HomeCubit.get(context).open? Column(
       children: [
         if(!FirebaseAuth.instance.currentUser!.emailVerified)
           Container(
-            color: Colors.amber.withOpacity(.6),
+            color: Colors.amber.withValues(alpha: .6),
             height: 50.0,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),

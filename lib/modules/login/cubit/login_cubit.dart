@@ -1,6 +1,5 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/widgets.dart' show BuildContext;
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:social_app/modules/login/cubit/login_states.dart';
 import 'package:social_app/shared/components/constants.dart';
@@ -9,7 +8,7 @@ import 'package:social_app/shared/components/constants.dart';
 
 class LoginCubit extends Cubit<LoginStates>{
   LoginCubit():super(InitializeLoginState());
-  static LoginCubit get(context)=>BlocProvider.of(context);
+  static LoginCubit get(BuildContext context)=>BlocProvider.of(context);
 
   bool isPassword=true;
   void changeVisibility(){

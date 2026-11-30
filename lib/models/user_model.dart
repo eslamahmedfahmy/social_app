@@ -52,7 +52,7 @@ class UserModel {
       "image": image,
       "cover": cover,
       "isEmailVerified": isEmailVerified,
-      "generalDetails":generalDetails!=null?generalDetails!.toMaP():null,
+      "generalDetails":generalDetails?.toMaP(),
 
     };
   }

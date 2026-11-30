@@ -1,10 +1,10 @@
 // ignore_for_file: use_key_in_widget_constructors, prefer_const_constructors, prefer_const_literals_to_create_immutables, must_be_immutable
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_app/layout/Home/cubit/Home_cubit.dart';
-import 'package:social_app/layout/Home/cubit/Home_states.dart';
-import 'package:social_app/models/postsModel.dart';
+import 'package:social_app/layout/Home/cubit/home_cubit.dart';
+import 'package:social_app/layout/Home/cubit/home_states.dart';
+import 'package:social_app/models/posts_model.dart';
 import 'package:social_app/modules/feeds/feeds_screen.dart';
 import 'package:social_app/modules/new_post/new_post_screen.dart';
 import 'package:social_app/modules/profile/cubit/profile_cubit.dart';
@@ -241,10 +241,10 @@ class ProfileScreen extends StatelessWidget {
                                         },
                                         style: ButtonStyle(
                                           alignment: AlignmentDirectional.centerStart,
-                                          side: MaterialStatePropertyAll(
+                                          side: WidgetStatePropertyAll(
                                             BorderSide(color: secondaryColor),
                                           ),
-                                          shape: MaterialStatePropertyAll(
+                                          shape: WidgetStatePropertyAll(
                                               RoundedRectangleBorder(
                                                 borderRadius: BorderRadius.circular(25.0),)),
                                         ),

@@ -3,13 +3,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_app/layout/Home/cubit/Home_cubit.dart';
-import 'package:social_app/layout/Home/cubit/Home_states.dart';
+import 'package:social_app/layout/Home/cubit/home_cubit.dart';
+import 'package:social_app/layout/Home/cubit/home_states.dart';
 import 'package:social_app/layout/users/cubit/users_cubit.dart';
 import 'package:social_app/layout/users/cubit/users_states.dart';
-import 'package:social_app/models/userModel.dart';
+import 'package:social_app/models/user_model.dart';
 import 'package:social_app/modules/chats/chat_item.dart';
 import 'package:social_app/shared/components/components.dart';
 import 'package:social_app/shared/components/constants.dart';
@@ -90,7 +90,7 @@ class ChatsScreen extends StatelessWidget {
   }
 
 
-  Widget streamBuildChatItem(context, UserModel friend) {
+  Widget streamBuildChatItem(BuildContext context, UserModel friend) {
     return  InkWell(
       onTap: (){
         navigateTo(context, ChatItemScreen(friend));
@@ -147,7 +147,7 @@ class ChatsScreen extends StatelessWidget {
       ),
     );
   }
-  Widget buildChatItem(context, UserModel friend,String text,String lastTime)=>Row(
+  Widget buildChatItem(BuildContext context, UserModel friend,String text,String lastTime)=>Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       CircleAvatar(

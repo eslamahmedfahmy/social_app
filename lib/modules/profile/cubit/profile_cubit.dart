@@ -1,9 +1,10 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show BuildContext;
 import 'dart:async';
 import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:social_app/models/postsModel.dart';
 import 'package:firebase_storage/firebase_storage.dart' as firebase_storage;
 import 'package:social_app/modules/profile/cubit/profile_states.dart';
 import 'package:social_app/shared/components/constants.dart';
@@ -11,7 +12,7 @@ import 'package:social_app/shared/components/constants.dart';
 class ProfileCubit extends Cubit<ProfileStates> {
   ProfileCubit() : super(ProfileInitializeState());
 
-  static ProfileCubit get(context) => BlocProvider.of(context);
+  static ProfileCubit get(BuildContext context) => BlocProvider.of(context);
 
   List<bool> readOnly = [
     true,
@@ -38,7 +39,7 @@ class ProfileCubit extends Cubit<ProfileStates> {
   File? coverImage;
   final picker = ImagePicker();
 
-  Future getImage(imageName, isGallery) async {
+  Future<void> getImage(String imageName, bool isGallery) async {
     ImageSource source;
     if (isGallery) {
       source = ImageSource.gallery;
@@ -63,7 +64,7 @@ class ProfileCubit extends Cubit<ProfileStates> {
 
       }
     } else {
-      print('no image selected');
+      debugPrint('no image selected');
       emit(ProfileGetImageErrorState());
     }
   }

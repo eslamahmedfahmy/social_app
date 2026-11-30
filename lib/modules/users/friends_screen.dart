@@ -2,13 +2,13 @@
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_app/layout/Home/cubit/Home_cubit.dart';
-import 'package:social_app/layout/Home/cubit/Home_states.dart';
+import 'package:social_app/layout/Home/cubit/home_cubit.dart';
+import 'package:social_app/layout/Home/cubit/home_states.dart';
 import 'package:social_app/layout/users/cubit/users_cubit.dart';
 import 'package:social_app/layout/users/cubit/users_states.dart';
-import 'package:social_app/models/userModel.dart';
+import 'package:social_app/models/user_model.dart';
 import 'package:social_app/modules/users/user_profile.dart';
 import 'package:social_app/shared/components/components.dart';
 
@@ -24,7 +24,7 @@ class FiendsScreen extends StatelessWidget {
         var cubit = UsersCubit.get(context);
         return Scaffold(
           backgroundColor:
-          Theme.of(context).scaffoldBackgroundColor.withOpacity(0),
+          Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0),
           body: Padding(
             padding: const EdgeInsets.all(20.0),
             child: Column(
@@ -100,7 +100,7 @@ class FiendsScreen extends StatelessWidget {
     );
   }
 
-  Widget buildFriendItem(context, UserModel friend) => InkWell(
+  Widget buildFriendItem(BuildContext context, UserModel friend) => InkWell(
     onTap: () {
       navigateTo(context, UserProfileScreen(friend));
     },
@@ -162,9 +162,9 @@ class FiendsScreen extends StatelessWidget {
                           },
                           style: ButtonStyle(
                             padding:
-                            MaterialStatePropertyAll(EdgeInsets.zero),
+                            WidgetStatePropertyAll(EdgeInsets.zero),
                             minimumSize:
-                            MaterialStatePropertyAll(Size(65, 20)),
+                            WidgetStatePropertyAll(Size(65, 20)),
                           ),
                           child: Row(
                             children: [

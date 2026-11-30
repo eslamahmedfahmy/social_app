@@ -1,12 +1,11 @@
 // ignore_for_file: use_key_in_widget_constructors, must_be_immutable
 
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_app/layout/Home/cubit/Home_cubit.dart';
-import 'package:social_app/layout/Home/cubit/Home_states.dart';
+import 'package:social_app/layout/Home/cubit/home_cubit.dart';
+import 'package:social_app/layout/Home/cubit/home_states.dart';
 import 'package:social_app/layout/Home/home_layout.dart';
 import 'package:social_app/layout/users/cubit/users_cubit.dart';
 import 'package:social_app/modules/login/login_screen.dart';
@@ -16,7 +15,6 @@ import 'package:social_app/modules/profile/cubit/profile_cubit.dart';
 import 'package:social_app/shared/bloc_observer.dart';
 import 'package:social_app/shared/components/constants.dart';
 import 'package:social_app/shared/network/local/cache_helper.dart';
-import 'package:social_app/shared/network/remote/dio_helper.dart';
 import 'package:social_app/shared/styles/themes.dart';
 
 void requestPermissions()async{
@@ -33,11 +31,11 @@ void requestPermissions()async{
   );
 
   if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-    print('User granted permission');
+    debugPrint('User granted permission');
   } else if (settings.authorizationStatus == AuthorizationStatus.provisional) {
-    print('User granted provisional permission');
+    debugPrint('User granted provisional permission');
   } else {
-    print('User declined or has not accepted permission');
+    debugPrint('User declined or has not accepted permission');
   }
 }
 
@@ -47,8 +45,7 @@ void main() async {
   Bloc.observer = MyBlocObserver();
   await CacheHelper.init();
   await Firebase.initializeApp();
-  DioHelper.init();
-  await DioHelper.init();
+  // ignore: deprecated_member_use
   deviceToken=await FirebaseMessaging.instance.getToken();
 
   FirebaseMessaging.onMessage.listen(firebaseMessaging);
@@ -57,7 +54,7 @@ void main() async {
   // FirebaseMessaging.instance.onTokenRefresh.listen((event) { });
   // FirebaseMessaging.instance.unsubscribeFromTopic('requestsNotification');
 
-  print(deviceToken);
+  debugPrint(deviceToken);
   bool? isDark= CacheHelper.getData(key: 'isDark',);
   myId =CacheHelper.getData(key: "uId");
   notification =CacheHelper.getData(key: "notification");
