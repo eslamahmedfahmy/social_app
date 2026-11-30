@@ -1,10 +1,9 @@
 // ignore_for_file: use_key_in_widget_constructors, prefer_const_constructors, prefer_const_literals_to_create_immutables, must_be_immutable
 
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_app/layout/Home/cubit/Home_cubit.dart';
+import 'package:social_app/layout/Home/cubit/home_cubit.dart';
 import 'package:social_app/layout/Home/home_layout.dart';
 import 'package:social_app/main.dart';
 import 'package:social_app/modules/login/cubit/login_cubit.dart';
@@ -29,6 +28,7 @@ class LoginScreen extends StatelessWidget {
         listener: (context, state) {
           if (state is SuccessesLoginState) {
             CacheHelper.saveData(key: "uId", value:myId).then((value) {
+              if (!context.mounted) return;
               HomeCubit.get(context).getMyData();
               HomeCubit.get(context).changeBottomScreen(0);
               bool? isDark= CacheHelper.getData(key: 'isDark',);
@@ -181,10 +181,10 @@ class LoginScreen extends StatelessWidget {
                                 LoginCubit.get(context).changeForgotPassword();
                               },
                               style: ButtonStyle(
-                                shape: MaterialStatePropertyAll(
+                                shape: WidgetStatePropertyAll(
                                   RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(25.0),),),
-                                side: MaterialStatePropertyAll(BorderSide(color: secondaryColor),),
+                                side: WidgetStatePropertyAll(BorderSide(color: secondaryColor),),
                               ),
                               child: Text('Reset',style:Theme.of(context).textTheme.bodyMedium),),
                           ],
@@ -241,7 +241,7 @@ class LoginScreen extends StatelessWidget {
                               LoginCubit.get(context).changeForgotPassword();
                             },
                             style: ButtonStyle(
-                              side: MaterialStatePropertyAll(BorderSide(color: secondaryColor)),
+                              side: WidgetStatePropertyAll(BorderSide(color: secondaryColor)),
                             ),
                             child: Text('back to login',style:Theme.of(context).textTheme.bodyMedium),),
                           SizedBox(width: 10,),

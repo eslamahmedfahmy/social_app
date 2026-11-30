@@ -1,6 +1,6 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables, avoid_types_as_parameter_names, non_constant_identifier_names
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:social_app/shared/styles/colors.dart';
 
@@ -56,7 +56,7 @@ Widget defaultFromField({
       onTap: onTap,
       obscureText: isPassword,
       decoration: InputDecoration(
-        fillColor: defaultColor.withOpacity(.05),
+        fillColor: defaultColor.withValues(alpha: .05),
         filled: true,
         floatingLabelStyle: TextStyle(
           color: Theme.of(context).primaryColor,
@@ -122,20 +122,20 @@ PreferredSizeWidget defaultAppBar({
   actions: actions,
 );
 
-void navigateTo(context, Widget) => Navigator.push(
+void navigateTo(BuildContext context, Widget widget) => Navigator.push(
   context,
-  MaterialPageRoute(builder: (context) => Widget),
+  MaterialPageRoute(builder: (context) => widget),
 );
 
-void navigateAndFinish(context, Widget) => Navigator.pushAndRemoveUntil(
+void navigateAndFinish(BuildContext context, Widget widget) => Navigator.pushAndRemoveUntil(
     context,
     MaterialPageRoute(
-      builder: (context) => Widget,
+      builder: (context) => widget,
     ),
         (route) => false);
 
-void navigateAndReplace(context, Widget) => Navigator.pushReplacement(
-    context, MaterialPageRoute(builder: (context) => Widget));
+void navigateAndReplace(BuildContext context, Widget widget) => Navigator.pushReplacement(
+    context, MaterialPageRoute(builder: (context) => widget));
 
 void showToast({
   required String message,

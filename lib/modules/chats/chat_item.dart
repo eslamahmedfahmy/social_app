@@ -2,12 +2,12 @@
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_app/layout/Home/cubit/Home_cubit.dart';
-import 'package:social_app/layout/Home/cubit/Home_states.dart';
+import 'package:social_app/layout/Home/cubit/home_cubit.dart';
+import 'package:social_app/layout/Home/cubit/home_states.dart';
 import 'package:social_app/models/message_model.dart';
-import 'package:social_app/models/userModel.dart';
+import 'package:social_app/models/user_model.dart';
 import 'package:social_app/shared/components/constants.dart';
 import 'package:social_app/shared/styles/colors.dart';
 import 'package:social_app/shared/styles/icon_broken.dart';
@@ -30,8 +30,9 @@ class ChatItemScreen extends StatelessWidget {
       onRefresh: () {
         limit += 10;
         refresh = true;
+        final cubit = HomeCubit.get(context);
         return Future(() {
-          HomeCubit.get(context).getMessage(friend.uId, limit);
+          cubit.getMessage(friend.uId, limit);
         });
       },
       child: Builder(
@@ -179,7 +180,7 @@ class ChatItemScreen extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: Theme.of(context)
                                     .scaffoldBackgroundColor
-                                    .withOpacity(.9),
+                                    .withValues(alpha: .9),
                                 borderRadius: BorderRadiusDirectional.only(
                                   topStart: Radius.circular(10.0),
                                   bottomStart: Radius.circular(10.0),
@@ -232,7 +233,7 @@ class ChatItemScreen extends StatelessWidget {
                                   filled: true,
                                   fillColor: Theme.of(context)
                                       .scaffoldBackgroundColor
-                                      .withOpacity(1),
+                                      .withValues(alpha: 1),
                                   border: OutlineInputBorder(),
                                   hintText: ' type your message here...',
                                   hintStyle:
@@ -289,7 +290,7 @@ class ChatItemScreen extends StatelessWidget {
     );
   }
 
-  Widget buildMessage(context,MessageModel message) => Align(
+  Widget buildMessage(BuildContext context,MessageModel message) => Align(
     alignment: AlignmentDirectional.centerStart,
     child: Container(
       padding: EdgeInsets.symmetric(
@@ -341,7 +342,7 @@ class ChatItemScreen extends StatelessWidget {
     ),
   );
 
-  Widget buildMyMessage(context, MessageModel message) => Align(
+  Widget buildMyMessage(BuildContext context, MessageModel message) => Align(
     alignment: AlignmentDirectional.centerEnd,
     child: Container(
       padding: EdgeInsets.symmetric(
@@ -350,8 +351,8 @@ class ChatItemScreen extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: HomeCubit.get(context).isDark
-            ? defaultColor.withOpacity(.4)
-            : defaultColor.withOpacity(0.2),
+            ? defaultColor.withValues(alpha: .4)
+            : defaultColor.withValues(alpha: 0.2),
         borderRadius: BorderRadiusDirectional.only(
           bottomStart: Radius.circular(15.0),
           topStart: Radius.circular(15.0),

@@ -1,20 +1,18 @@
-import 'package:bloc/bloc.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:social_app/layout/users/cubit/users_states.dart';
-import 'package:social_app/models/userModel.dart';
+import 'package:social_app/models/user_model.dart';
 import 'package:social_app/modules/users/requests.dart';
 import 'package:social_app/modules/users/all_users_screen.dart';
 import 'package:social_app/modules/users/friends_screen.dart';
 import 'package:social_app/shared/components/constants.dart';
 import 'package:social_app/shared/network/local/cache_helper.dart';
-import 'package:social_app/shared/network/remote/sen_notify.dart';
 
 class UsersCubit extends Cubit<UsersStates> {
   UsersCubit() : super(UsersInitializeState());
 
-  static UsersCubit get(context) => BlocProvider.of(context);
+  static UsersCubit get(BuildContext context) => BlocProvider.of(context);
 
   int currentIndex = 0;
   List<Widget> usersScreens = [

@@ -1,16 +1,62 @@
 # social_app
 
-A new Flutter project.
+A Flutter social app on Firebase. Users register and log in, post text and photos, like and comment, add friends, chat one to one, and get a push notification when a friend posts. Light and dark themes.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Email registration and login (Firebase Auth), with profile and cover photos and an editable profile
+- Feed of posts with images, likes and comments
+- Search in posts, friend requests, friends list and user list
+- One to one chat with image messages
+- Notification list, and push notifications for new posts
+- State management with Cubit (flutter_bloc)
 
-A few resources to get you started if this is your first Flutter project:
+## Stack
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Flutter, flutter_bloc, Firebase Auth, Cloud Firestore, Firebase Storage, Firebase Cloud Messaging, and a small Cloud Function for sending push.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Run it
+
+The app needs a Firebase project. The repo contains `android/app/google-services.json` for the original project. To use your own, replace that file (and add the iOS config) with the ones from your Firebase console.
+
+```
+flutter pub get
+flutter run \
+  --dart-define=PUSH_FUNCTION_URL=https://<region>-<project>.cloudfunctions.net/sendPush
+```
+
+`PUSH_FUNCTION_URL` is optional. Without it the app works and push sending is skipped.
+
+## Push notifications (no keys in the app)
+
+The app holds no FCM server key. When a user publishes a post, the app calls the `sendPush` Cloud Function in `functions/` with the user's Firebase ID token. The function checks the token and sends the message with the Admin SDK (FCM HTTP v1) to the `notification` topic. It only accepts that topic and clips the text it sends.
+
+Deploy it from the project root:
+
+```
+cd functions && npm install
+firebase deploy --only functions:sendPush
+```
+
+Other config goes in with `--dart-define`, never in git.
+
+## Tests and CI
+
+```
+flutter analyze
+flutter test            # models and the push client
+cd functions && npm test   # the Cloud Function logic, with a mocked Admin SDK
+```
+
+GitHub Actions runs analyze, the tests and a debug APK build on every push and pull request.
+
+## Known gaps
+
+- Firestore and Storage rules are not part of this repo. Check them in the Firebase console before real use.
+- The app id is still `com.example.social_app`.
+- No screenshots yet: the app cannot start without a Firebase project, so none were captured here.
+- Not verified: a run on a phone or emulator, and a deployed `sendPush` function.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

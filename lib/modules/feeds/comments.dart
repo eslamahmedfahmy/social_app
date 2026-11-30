@@ -1,13 +1,13 @@
 // ignore_for_file: prefer_const_constructors, use_key_in_widget_constructors, must_be_immutable, prefer_const_literals_to_create_immutables
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_app/layout/Home/cubit/Home_cubit.dart';
-import 'package:social_app/layout/Home/cubit/Home_states.dart';
+import 'package:social_app/layout/Home/cubit/home_cubit.dart';
+import 'package:social_app/layout/Home/cubit/home_states.dart';
 import 'package:social_app/layout/users/cubit/users_cubit.dart';
 import 'package:social_app/models/comments_model.dart';
-import 'package:social_app/models/userModel.dart';
+import 'package:social_app/models/user_model.dart';
 import 'package:social_app/shared/components/constants.dart';
 import 'package:social_app/shared/styles/colors.dart';
 import 'package:social_app/shared/styles/icon_broken.dart';
@@ -134,7 +134,7 @@ class CommentsScreen extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: Theme.of(context)
                               .scaffoldBackgroundColor
-                              .withOpacity(.9),
+                              .withValues(alpha: .9),
                           borderRadius: BorderRadiusDirectional.only(
                             topStart: Radius.circular(10.0),
                             bottomStart: Radius.circular(10.0),
@@ -187,7 +187,7 @@ class CommentsScreen extends StatelessWidget {
                             filled: true,
                             fillColor: Theme.of(context)
                                 .scaffoldBackgroundColor
-                                .withOpacity(1),
+                                .withValues(alpha: 1),
                             border: OutlineInputBorder(),
                             hintText: ' type your message here...',
                             hintStyle:
@@ -240,7 +240,7 @@ class CommentsScreen extends StatelessWidget {
     );
   }
 
-  Widget buildCommentItem(context,CommentModel comment,UserModel user) {
+  Widget buildCommentItem(BuildContext context,CommentModel comment,UserModel user) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,

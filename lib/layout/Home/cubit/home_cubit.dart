@@ -1,19 +1,18 @@
 import 'dart:io';
-import 'package:bloc/bloc.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:social_app/layout/Home/cubit/Home_states.dart';
+import 'package:social_app/layout/Home/cubit/home_states.dart';
 import 'package:social_app/layout/users/user_layout.dart';
 import 'package:social_app/models/comments_model.dart';
 import 'package:social_app/models/message_model.dart';
 import 'package:social_app/models/notification_model.dart';
-import 'package:social_app/models/postsModel.dart';
-import 'package:social_app/models/userModel.dart';
+import 'package:social_app/models/posts_model.dart';
+import 'package:social_app/models/user_model.dart';
 import 'package:social_app/modules/chats/chats_screen.dart';
 import 'package:social_app/modules/feeds/feeds_screen.dart';
 import 'package:social_app/modules/profile/profile_screen.dart';
@@ -25,7 +24,7 @@ import 'package:firebase_storage/firebase_storage.dart' as firebase_storage;
 class HomeCubit extends Cubit<HomeStates> {
   HomeCubit() : super(HomeInitializeState());
 
-  static HomeCubit get(context) => BlocProvider.of(context);
+  static HomeCubit get(BuildContext context) => BlocProvider.of(context);
 
   int currentIndex = 0;
   List<Widget> screens = [
@@ -83,7 +82,7 @@ class HomeCubit extends Cubit<HomeStates> {
         },
         verificationFailed: (FirebaseException e){
           if (e.code == 'invalid-phone-number') {
-            print('The provided phone number is not valid.');
+            debugPrint('The provided phone number is not valid.');
           }
         },
         codeSent: (String verificationId,int? resendToken)async{
@@ -126,6 +125,7 @@ class HomeCubit extends Cubit<HomeStates> {
         .then((value) {
       myModel = UserModel.fromJson(value.data()!);
       emit(HomeSuccessGetUserState());
+      // ignore: deprecated_member_use
       FirebaseMessaging.instance.getToken().then((value) {
         deviceToken=value;
         myModel.deviceToken=deviceToken;
@@ -194,7 +194,7 @@ class HomeCubit extends Cubit<HomeStates> {
 
   File? commentImage;
 
-  Future getCommentImage(isGallery) async {
+  Future<void> getCommentImage(bool isGallery) async {
     ImageSource source;
     if (isGallery) {
       source = ImageSource.gallery;
@@ -207,7 +207,7 @@ class HomeCubit extends Cubit<HomeStates> {
       commentImage = File(pickedFile.path);
       emit(HomeCommentGetImageSuccessState());
     } else {
-      print('no image selected');
+      debugPrint('no image selected');
       emit(HomeCommentGetImageErrorState());
     }
   }
@@ -304,7 +304,7 @@ class HomeCubit extends Cubit<HomeStates> {
     required String text ,
     String? image,
   }){
-    MessageModel message=MessageModel(
+    MessageModel(
       senderId: myId!,
       text: text,
       dateTime: DateFormat.yMd().add_jms().format(DateTime.now()),
@@ -345,7 +345,7 @@ class HomeCubit extends Cubit<HomeStates> {
   final picker = ImagePicker();
   File? chatImage;
 
-  Future getChatImage(isGallery) async {
+  Future<void> getChatImage(bool isGallery) async {
     ImageSource source;
     if (isGallery) {
       source = ImageSource.gallery;
@@ -358,7 +358,7 @@ class HomeCubit extends Cubit<HomeStates> {
       chatImage = File(pickedFile.path);
       emit(HomeChatGetImageSuccessState());
     } else {
-      print('no image selected');
+      debugPrint('no image selected');
       emit(HomeChatGetImageErrorState());
     }
   }

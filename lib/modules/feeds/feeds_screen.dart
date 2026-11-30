@@ -2,14 +2,14 @@
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_app/layout/Home/cubit/Home_cubit.dart';
-import 'package:social_app/layout/Home/cubit/Home_states.dart';
+import 'package:social_app/layout/Home/cubit/home_cubit.dart';
+import 'package:social_app/layout/Home/cubit/home_states.dart';
 import 'package:social_app/layout/Home/home_layout.dart';
 import 'package:social_app/layout/users/cubit/users_cubit.dart';
-import 'package:social_app/models/postsModel.dart';
-import 'package:social_app/models/userModel.dart';
+import 'package:social_app/models/posts_model.dart';
+import 'package:social_app/models/user_model.dart';
 import 'package:social_app/modules/feeds/comments.dart';
 import 'package:social_app/modules/new_post/new_post_screen.dart';
 import 'package:social_app/modules/users/user_profile.dart';
@@ -92,10 +92,10 @@ class FeedsScreen extends StatelessWidget {
                             },
                             style: ButtonStyle(
                               alignment: AlignmentDirectional.centerStart,
-                              side: MaterialStatePropertyAll(
+                              side: WidgetStatePropertyAll(
                                 BorderSide(color: secondaryColor),
                               ),
-                              shape: MaterialStatePropertyAll(
+                              shape: WidgetStatePropertyAll(
                                   RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(25.0),)),
                             ),
@@ -140,7 +140,7 @@ class FeedsScreen extends StatelessWidget {
                               .titleMedium!
                               .copyWith(
                             color: Colors.white,
-                            backgroundColor: secondaryColor.withOpacity(.1),
+                            backgroundColor: secondaryColor.withValues(alpha: .1),
                             height: 1.0,
                           ),
                         ),
@@ -178,7 +178,7 @@ class FeedsScreen extends StatelessWidget {
     );
   }
 
-  Widget buildPostItem(context, PostsModel postModel, UserModel user) {
+  Widget buildPostItem(BuildContext context, PostsModel postModel, UserModel user) {
     return Card(
       key:key ,
       color: Theme.of(context).scaffoldBackgroundColor,
@@ -331,7 +331,7 @@ class FeedsScreen extends StatelessWidget {
     );
   }
 
-  Widget streamLikesAndComments(context, PostsModel postModel){
+  Widget streamLikesAndComments(BuildContext context, PostsModel postModel){
     bool liked=false; int comments = 0;
     return  StreamBuilder<QuerySnapshot>(
       stream:FirebaseFirestore.instance.collection('posts').doc(postModel.postId).collection('likes').snapshots(),
@@ -359,7 +359,7 @@ class FeedsScreen extends StatelessWidget {
     );
   }
 
-  Widget likesAndComments(context,postId,liked,likes,comments)=>Column(
+  Widget likesAndComments(BuildContext context,String postId,bool liked,int likes,int comments)=>Column(
     children: [
       Padding(
         padding: const EdgeInsets.symmetric(vertical: 10.0),

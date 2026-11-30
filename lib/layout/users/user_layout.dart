@@ -1,6 +1,6 @@
 // ignore_for_file: use_key_in_widget_constructors, prefer_const_constructors, prefer_const_literals_to_create_immutables
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:social_app/layout/users/cubit/users_cubit.dart';
@@ -16,7 +16,7 @@ class UsersLayout extends StatelessWidget {
       builder: (context,state){
         var cubit=UsersCubit.get(context);
         return Scaffold(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(0),
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0),
           body: Column(
             children: [
               Padding(
@@ -29,7 +29,7 @@ class UsersLayout extends StatelessWidget {
                     activeColor: defaultColor,
                     padding: EdgeInsets.symmetric(horizontal: 10,vertical: 10),
                     duration: Duration(milliseconds: 400),
-                    tabBackgroundColor: secondaryColor.withOpacity(.1),
+                    tabBackgroundColor: secondaryColor.withValues(alpha: .1),
                     selectedIndex:cubit.currentIndex,
                     onTabChange: (index){
                       cubit.changeUsersBottomScreen(index);

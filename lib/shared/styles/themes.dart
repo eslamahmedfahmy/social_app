@@ -1,6 +1,6 @@
 // ignore_for_file: prefer_const_constructors
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:social_app/shared/styles/colors.dart';
 
@@ -78,7 +78,7 @@ ThemeData lightTheme = ThemeData(
 
   ),
   drawerTheme: DrawerThemeData(
-    backgroundColor: Colors.white.withOpacity(.5),
+    backgroundColor: Colors.white.withValues(alpha: .5),
     shadowColor: defaultColor[900],
   ),
   listTileTheme: ListTileThemeData(
@@ -87,7 +87,7 @@ ThemeData lightTheme = ThemeData(
     textColor: Colors.white,
     selectedColor: defaultColor,
     selectedTileColor: defaultColor,
-    tileColor: defaultColor.withOpacity(.5),
+    tileColor: defaultColor.withValues(alpha: .5),
 
 
   ),
@@ -105,7 +105,7 @@ ThemeData lightTheme = ThemeData(
 ThemeData darkTheme = ThemeData(
   primarySwatch: defaultColor,
   primaryColor: defaultColor,
-  scaffoldBackgroundColor: Colors.grey.shade800.withOpacity(.5),
+  scaffoldBackgroundColor: Colors.grey.shade800.withValues(alpha: .5),
   appBarTheme: AppBarTheme(
     titleSpacing: 20.0,
     systemOverlayStyle: SystemUiOverlayStyle(
@@ -180,7 +180,7 @@ ThemeData darkTheme = ThemeData(
 
   ),
   drawerTheme: DrawerThemeData(
-    backgroundColor: Colors.black12.withOpacity(0.5),
+    backgroundColor: Colors.black12.withValues(alpha: 0.5),
     shadowColor: defaultColor[900],
   ),
   listTileTheme: ListTileThemeData(
@@ -189,7 +189,7 @@ ThemeData darkTheme = ThemeData(
     textColor: Colors.white,
     selectedColor: defaultColor,
     selectedTileColor: defaultColor,
-    tileColor: defaultColor.withOpacity(.5),
+    tileColor: defaultColor.withValues(alpha: .5),
 
   ),
   iconTheme: IconThemeData(

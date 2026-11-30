@@ -2,7 +2,7 @@
 
 import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:social_app/modules/profile/cubit/profile_cubit.dart';
 import 'package:social_app/modules/profile/cubit/profile_states.dart';
@@ -402,7 +402,7 @@ class EditProfileScreen extends StatelessWidget {
               showDialog(
                 context: context,
                 builder: (context) => AlertDialog(
-                  backgroundColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(.9),
+                  backgroundColor: Theme.of(context).scaffoldBackgroundColor.withValues(alpha: .9),
                   shadowColor: defaultColor,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20.0),

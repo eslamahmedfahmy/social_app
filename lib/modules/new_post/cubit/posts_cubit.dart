@@ -1,11 +1,12 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show BuildContext;
 import 'dart:async';
 import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:social_app/models/postsModel.dart';
+import 'package:social_app/models/posts_model.dart';
 import 'package:firebase_storage/firebase_storage.dart' as firebase_storage;
 import 'package:social_app/modules/new_post/cubit/posts_states.dart';
 import 'package:social_app/shared/components/constants.dart';
@@ -15,12 +16,12 @@ import 'package:social_app/shared/network/remote/sen_notify.dart';
 class PostsCubit extends Cubit<PostsStates> {
   PostsCubit() : super(PostsInitializeState());
 
-  static PostsCubit get(context) => BlocProvider.of(context);
+  static PostsCubit get(BuildContext context) => BlocProvider.of(context);
 
   File? postImage;
   final picker = ImagePicker();
 
-  Future getImage(isGallery) async {
+  Future<void> getImage(bool isGallery) async {
 
     ImageSource source;
     if (isGallery) {
@@ -35,7 +36,7 @@ class PostsCubit extends Cubit<PostsStates> {
       postImage = File(pickedFile.path);
       emit(PostsGetImagePostsSuccessState());
     } else {
-      print('no image selected');
+      debugPrint('no image selected');
       emit(PostsGetImageErrorState());
     }
   }

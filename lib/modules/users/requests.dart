@@ -1,13 +1,13 @@
 // ignore_for_file: use_key_in_widget_constructors, prefer_const_constructors, prefer_const_literals_to_create_immutables, must_be_immutable
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_app/layout/Home/cubit/Home_cubit.dart';
-import 'package:social_app/layout/Home/cubit/Home_states.dart';
+import 'package:social_app/layout/Home/cubit/home_cubit.dart';
+import 'package:social_app/layout/Home/cubit/home_states.dart';
 import 'package:social_app/layout/users/cubit/users_cubit.dart';
 import 'package:social_app/layout/users/cubit/users_states.dart';
-import 'package:social_app/models/userModel.dart';
+import 'package:social_app/models/user_model.dart';
 import 'package:social_app/modules/users/user_profile.dart';
 import 'package:social_app/shared/components/components.dart';
 
@@ -26,7 +26,7 @@ class RequestsScreen extends StatelessWidget {
           backgroundColor: Theme
               .of(context)
               .scaffoldBackgroundColor
-              .withOpacity(0),
+              .withValues(alpha: 0),
           body: Padding(
             padding: const EdgeInsets.all(20.0),
             child: Column(
@@ -59,7 +59,7 @@ class RequestsScreen extends StatelessWidget {
     );
   }
 
-  Widget buildRequestItem(context, UserModel friend) =>
+  Widget buildRequestItem(BuildContext context, UserModel friend) =>
       InkWell(
         onTap: () {
           navigateTo(context, UserProfileScreen(friend));
@@ -122,9 +122,9 @@ class RequestsScreen extends StatelessWidget {
                                 UsersCubit.get(context).acceptFriend(friend.uId,friend.deviceToken);
                               },
                               style: ButtonStyle(
-                                padding: MaterialStatePropertyAll(
+                                padding: WidgetStatePropertyAll(
                                     EdgeInsets.zero),
-                                minimumSize: MaterialStatePropertyAll(
+                                minimumSize: WidgetStatePropertyAll(
                                     Size(65, 25)),
                               ),
                               clipBehavior: Clip.antiAliasWithSaveLayer,
@@ -136,9 +136,9 @@ class RequestsScreen extends StatelessWidget {
                                 UsersCubit.get(context).deleteRequest(friend.uId);
                               },
                               style: ButtonStyle(
-                                padding: MaterialStatePropertyAll(
+                                padding: WidgetStatePropertyAll(
                                     EdgeInsets.zero),
-                                minimumSize: MaterialStatePropertyAll(
+                                minimumSize: WidgetStatePropertyAll(
                                     Size(65, 20)),
                               ),
                               child: Text('Delete'),

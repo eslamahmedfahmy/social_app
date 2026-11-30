@@ -1,7 +1,7 @@
 // ignore_for_file: prefer_const_constructors, use_key_in_widget_constructors, must_be_immutable, prefer_const_literals_to_create_immutables
 
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:social_app/layout/Home/home_layout.dart';
 import 'package:social_app/main.dart';
@@ -110,7 +110,7 @@ class CompleteRegister extends StatelessWidget {
                           selectedColor: defaultColor,
                           borderRadius: BorderRadius.circular(20.0),
                           borderWidth: 3.0,
-                          borderColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(0),
+                          borderColor: Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0),
                           selectedBorderColor: defaultColor,
                           color: Theme.of(context).iconTheme.color,
                           splashColor: defaultColor,

@@ -1,14 +1,14 @@
 // ignore_for_file: use_key_in_widget_constructors, prefer_const_constructors, prefer_const_literals_to_create_immutables, must_be_immutable
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_app/layout/Home/cubit/Home_cubit.dart';
-import 'package:social_app/layout/Home/cubit/Home_states.dart';
+import 'package:social_app/layout/Home/cubit/home_cubit.dart';
+import 'package:social_app/layout/Home/cubit/home_states.dart';
 import 'package:social_app/layout/users/cubit/users_cubit.dart';
 import 'package:social_app/layout/users/cubit/users_states.dart';
-import 'package:social_app/models/postsModel.dart';
-import 'package:social_app/models/userModel.dart';
+import 'package:social_app/models/posts_model.dart';
+import 'package:social_app/models/user_model.dart';
 import 'package:social_app/modules/chats/chat_item.dart';
 import 'package:social_app/modules/feeds/feeds_screen.dart';
 import 'package:social_app/modules/profile/general_details.dart';
@@ -282,9 +282,9 @@ class UserProfileScreen extends StatelessWidget {
                                             .sendRequest(user.uId,user.deviceToken);
                                       },
                                       style: ButtonStyle(
-                                        padding: MaterialStatePropertyAll(
+                                        padding: WidgetStatePropertyAll(
                                             EdgeInsets.zero),
-                                        minimumSize: MaterialStatePropertyAll(
+                                        minimumSize: WidgetStatePropertyAll(
                                             Size(90, 25)),
                                       ),
                                       clipBehavior: Clip.antiAliasWithSaveLayer,
@@ -310,9 +310,9 @@ class UserProfileScreen extends StatelessWidget {
                                                 UsersCubit.get(context).acceptFriend(user.uId,user.deviceToken);
                                               },
                                               style: ButtonStyle(
-                                                padding: MaterialStatePropertyAll(
+                                                padding: WidgetStatePropertyAll(
                                                     EdgeInsets.zero),
-                                                minimumSize: MaterialStatePropertyAll(
+                                                minimumSize: WidgetStatePropertyAll(
                                                     Size(65, 25)),
                                               ),
                                               clipBehavior: Clip.antiAliasWithSaveLayer,
@@ -324,9 +324,9 @@ class UserProfileScreen extends StatelessWidget {
                                                 UsersCubit.get(context).deleteRequest(user.uId);
                                               },
                                               style: ButtonStyle(
-                                                padding: MaterialStatePropertyAll(
+                                                padding: WidgetStatePropertyAll(
                                                     EdgeInsets.zero),
-                                                minimumSize: MaterialStatePropertyAll(
+                                                minimumSize: WidgetStatePropertyAll(
                                                     Size(65, 20)),
                                               ),
                                               child: Text('Delete'),
@@ -347,10 +347,10 @@ class UserProfileScreen extends StatelessWidget {
                                 },
                                 style: ButtonStyle(
                                   padding:
-                                  MaterialStatePropertyAll(
+                                  WidgetStatePropertyAll(
                                       EdgeInsets.zero),
                                   minimumSize:
-                                  MaterialStatePropertyAll(
+                                  WidgetStatePropertyAll(
                                       Size(65, 20)),
                                 ),
                                 child: Text('Remove'),

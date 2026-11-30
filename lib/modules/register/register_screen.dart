@@ -1,10 +1,9 @@
 // ignore_for_file: use_key_in_widget_constructors, prefer_const_constructors, prefer_const_literals_to_create_immutables, must_be_immutable
 
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_app/layout/Home/cubit/Home_cubit.dart';
-import 'package:social_app/layout/Home/home_layout.dart';
+import 'package:social_app/layout/Home/cubit/home_cubit.dart';
 import 'package:social_app/modules/login/login_screen.dart';
 import 'package:social_app/modules/register/coplete_register_screen.dart';
 import 'package:social_app/modules/register/register_cubit/register_cubit.dart';
@@ -30,6 +29,7 @@ class RegisterScreen extends StatelessWidget {
         listener: (context, state) {
           if(state is SuccessesCreateUserState){
             CacheHelper.saveData(key: "uId", value:myId).then((value) {
+              if (!context.mounted) return;
               navigateAndReplace(context, CompleteRegister());
             });
 
@@ -147,7 +147,7 @@ class RegisterScreen extends StatelessWidget {
                             child: Container(
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
-                                color: defaultColor.withOpacity(0.05),
+                                color: defaultColor.withValues(alpha: 0.05),
                                 border:Border.all(
                                   color: defaultColor,
                                 ),
