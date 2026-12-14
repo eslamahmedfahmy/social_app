@@ -1,6 +1,8 @@
 // ignore_for_file: use_key_in_widget_constructors, must_be_immutable
 
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'firebase_options.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -44,13 +46,23 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = MyBlocObserver();
   await CacheHelper.init();
-  await Firebase.initializeApp();
-  // ignore: deprecated_member_use
-  deviceToken=await FirebaseMessaging.instance.getToken();
+  // On web the app has to be told which Firebase app it is: the web build has
+  // no google-services.json, so it uses the web app registered in the same
+  // project. Mobile keeps reading its own platform config files.
+  await Firebase.initializeApp(
+    options: kIsWeb ? DefaultFirebaseOptions.web : null,
+  );
+  // Push is only wired up on mobile: on web a token needs a VAPID key and a
+  // service worker, and topic subscriptions are not supported there. The web
+  // build is for screenshots, so it skips the push setup entirely.
+  if (!kIsWeb) {
+    // ignore: deprecated_member_use
+    deviceToken=await FirebaseMessaging.instance.getToken();
 
-  FirebaseMessaging.onMessage.listen(firebaseMessaging);
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
-  requestPermissions();
+    FirebaseMessaging.onMessage.listen(firebaseMessaging);
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+    requestPermissions();
+  }
   // FirebaseMessaging.instance.onTokenRefresh.listen((event) { });
   // FirebaseMessaging.instance.unsubscribeFromTopic('requestsNotification');
 
@@ -59,7 +71,7 @@ void main() async {
   myId =CacheHelper.getData(key: "uId");
   notification =CacheHelper.getData(key: "notification");
   notification=notification??true;
-  if(notification!){
+  if(notification! && !kIsWeb){
     FirebaseMessaging.instance.subscribeToTopic('notification');
   }
 
