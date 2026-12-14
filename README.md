@@ -11,6 +11,23 @@ A Flutter social app on Firebase. Users register and log in, post text and photo
 - Notification list, and push notifications for new posts
 - State management with Cubit (flutter_bloc)
 
+## Screenshots
+
+Taken from the web build (`flutter build web --release`), served locally and
+opened in headless Chrome at 390x844, signed in with a test account on the
+project's own Firebase backend.
+
+| | | |
+|---|---|---|
+| <img src="docs/screenshots/login.png" width="200"> | <img src="docs/screenshots/register.png" width="200"> | <img src="docs/screenshots/home.png" width="200"> |
+| Login | Register | Home feed |
+| <img src="docs/screenshots/chats.png" width="200"> | <img src="docs/screenshots/users.png" width="200"> | |
+| Chats | Users | |
+
+The feed, the chat list and the user list are empty in these shots because a
+single fresh account has nothing in them yet. The "please verify your Email"
+bar is the app's real state for an unverified account.
+
 ## Stack
 
 Flutter, flutter_bloc, Firebase Auth, Cloud Firestore, Firebase Storage, Firebase Cloud Messaging, and a small Cloud Function for sending push.
@@ -18,6 +35,10 @@ Flutter, flutter_bloc, Firebase Auth, Cloud Firestore, Firebase Storage, Firebas
 ## Run it
 
 The app needs a Firebase project. The repo contains `android/app/google-services.json` for the original project. To use your own, replace that file (and add the iOS config) with the ones from your Firebase console.
+
+For the web build, `lib/firebase_options.dart` holds the web app registered in
+that same project, so `flutter run -d chrome` works as is. Push notifications
+are wired up on mobile only; the web build skips the messaging setup.
 
 ```
 flutter pub get
