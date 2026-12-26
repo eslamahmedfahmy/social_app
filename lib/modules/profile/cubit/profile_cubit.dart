@@ -108,7 +108,7 @@ class ProfileCubit extends Cubit<ProfileStates> {
     FirebaseFirestore.instance
         .collection('users')
         .doc(myId)
-        .update(myModel.toMaP())
+        .update(myModel.toMap())
         .then((value) {
       emit(ProfileUpdateSuccessState());
     })

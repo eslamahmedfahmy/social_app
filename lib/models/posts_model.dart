@@ -22,7 +22,7 @@ class PostsModel {
 
   }
 
-  Map<String, dynamic> toMaP() {
+  Map<String, dynamic> toMap() {
     return {
       "uId": uId,
       "dateTime": dateTime,

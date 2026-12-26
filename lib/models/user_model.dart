@@ -40,7 +40,7 @@ class UserModel {
     generalDetails = json["generalDetails"]!=null?GeneralDetailsModel.fromJson(json["generalDetails"]):null;
   }
 
-  Map<String, dynamic> toMaP() {
+  Map<String, dynamic> toMap() {
     return {
       "name": name,
       "email": email,
@@ -52,7 +52,7 @@ class UserModel {
       "image": image,
       "cover": cover,
       "isEmailVerified": isEmailVerified,
-      "generalDetails":generalDetails?.toMaP(),
+      "generalDetails":generalDetails?.toMap(),
 
     };
   }
@@ -80,7 +80,7 @@ class GeneralDetailsModel {
     status = json["status"];
   }
 
-  Map<String, dynamic> toMaP() {
+  Map<String, dynamic> toMap() {
     return {
       "school": school,
       "work": work,
