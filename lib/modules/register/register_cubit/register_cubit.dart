@@ -81,7 +81,7 @@ class RegisterCubit extends Cubit<RegisterStates> {
       isEmailVerified: false,
       generalDetails: generalDetailsModel,
     );
-    FirebaseFirestore.instance.collection("users").doc(uId).set(myModel.toMaP())
+    FirebaseFirestore.instance.collection("users").doc(uId).set(myModel.toMap())
         .then((value){
       myId=uId;
       emit(SuccessesCreateUserState());
@@ -108,7 +108,7 @@ class RegisterCubit extends Cubit<RegisterStates> {
     FirebaseFirestore.instance
         .collection('users')
         .doc(myId)
-        .update(myModel.toMaP());
+        .update(myModel.toMap());
 
   }
 

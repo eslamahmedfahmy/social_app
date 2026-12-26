@@ -27,8 +27,8 @@ void main() {
       expect(user.generalDetails?.work, 'W');
     });
 
-    test('toMaP round-trips', () {
-      final back = UserModel.fromJson(json).toMaP();
+    test('toMap round-trips', () {
+      final back = UserModel.fromJson(json).toMap();
       expect(back['email'], 'e@example.com');
       expect(back['generalDetails'], containsPair('school', 'S'));
     });
@@ -36,12 +36,12 @@ void main() {
     test('generalDetails is optional', () {
       final user = UserModel.fromJson({...json, 'generalDetails': null});
       expect(user.generalDetails, isNull);
-      expect(user.toMaP()['generalDetails'], isNull);
+      expect(user.toMap()['generalDetails'], isNull);
     });
   });
 
   group('PostsModel', () {
-    test('toMaP keeps the fields', () {
+    test('toMap keeps the fields', () {
       final post = PostsModel(
         uId: 'u1',
         dateTime: 'now',
@@ -49,7 +49,7 @@ void main() {
         postImage: '',
         postId: 'p1',
       );
-      final map = post.toMaP();
+      final map = post.toMap();
       expect(map['uId'], 'u1');
       expect(map['text'], 'hello');
       expect(map['postId'], 'p1');

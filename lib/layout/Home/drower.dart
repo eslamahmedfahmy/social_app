@@ -152,7 +152,7 @@ class _NavigateDrawerState extends State<NavigateDrawer> {
               FirebaseFirestore.instance
                   .collection('users')
                   .doc(myId)
-                  .update(myModel.toMaP()).then((value){
+                  .update(myModel.toMap()).then((value){
                 CacheHelper.removeData(key: "uId").then((value){
                   if (!context.mounted) return;
                   navigateAndFinish(context, LoginScreen());

@@ -132,7 +132,7 @@ class HomeCubit extends Cubit<HomeStates> {
         FirebaseFirestore.instance
             .collection('users')
             .doc(myId)
-            .update(myModel.toMaP());
+            .update(myModel.toMap());
       });
 
     }).catchError((error) {

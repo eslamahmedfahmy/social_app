@@ -25,7 +25,7 @@ class NotificationModel {
     dateTime = json["dateTime"];
   }
 
-  Map<String, dynamic> toMaP() {
+  Map<String, dynamic> toMap() {
     return {
       "name": name,
       "uId": uId,

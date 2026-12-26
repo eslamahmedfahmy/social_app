@@ -99,13 +99,13 @@ class PostsCubit extends Cubit<PostsStates> {
     postImageUrl='';
     FirebaseFirestore.instance
         .collection('posts')
-        .add(model.toMaP())
+        .add(model.toMap())
         .then((docRef)  {
       model.postId=docRef.id;
       FirebaseFirestore.instance
           .collection('posts')
           .doc(docRef.id)
-          .update(model.toMaP());
+          .update(model.toMap());
       sendNotify(
         to:'/topics/notification',
         title: 'Published a new Post',
@@ -134,7 +134,7 @@ class PostsCubit extends Cubit<PostsStates> {
     FirebaseFirestore.instance
         .collection('posts')
         .doc(post.postId)
-        .update(post.toMaP());
+        .update(post.toMap());
   }
 
 

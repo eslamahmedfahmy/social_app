@@ -35,7 +35,7 @@ void sendToFireStore({
       .collection('users')
       .doc(myId)
       .collection('notification')
-      .add(model.toMaP());
+      .add(model.toMap());
 }
 
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
